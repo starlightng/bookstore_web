@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
+    <modelVersion>4.0.0</modelVersion>
+         
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -15,6 +17,7 @@
     <artifactId>bookstore</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>war</packaging>
+
     <name>bookstore</name>
     <description>A simple bookstore web application</description>
 
@@ -43,12 +46,30 @@
         </dependency>
     </dependencies>
 
+    <distributionManagement>
+        <repository>
+            <id>nexus</id>
+            <name>OPAY Maven Releases</name>
+            <url>http://13.60.248.142:8081/repository/opay_maven_nexus/</url>
+        </repository>
+        <snapshotRepository>
+    	   <id>nexus</id>
+    	   <name>OPAY Maven Snaphots</name>
+    	   <url>ttp://13.60.248.142:8081/repository/opay_maven_nexus/</url>
+  	   </snapshotRepository>
+    </distributionManagement>
+
     <build>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+            <plugin>
+   	       <groupId>org.sonarsource.scanner.maven</groupId>
+    	       <artifactId>sonar-maven-plugin</artifactId>
+    	       <version>4.0.0.4121</version>
+	   </plugin>
         </plugins>
     </build>
 </project>
